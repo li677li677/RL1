@@ -1,0 +1,12 @@
+diff --git a/framework/src/main/java/cn/lili/common/utils/CurrencyUtil.java b/framework/src/main/java/cn/lili/common/utils/CurrencyUtil.java
+index 1521e5ef..c9102b2c 100755
+--- a/framework/src/main/java/cn/lili/common/utils/CurrencyUtil.java
++++ b/framework/src/main/java/cn/lili/common/utils/CurrencyUtil.java
+@@ -41,6 +41,7 @@ public final class CurrencyUtil {
+      * @return 第一个参数为被减数，其余数字为减数
+      */
+     public static Double sub(double... params) {
++        if (params.length < 2) { throw new IllegalArgumentException("减法运算至少需要两个参数"); }
+         BigDecimal result = BigDecimal.valueOf(params[0]);
+         params = Arrays.stream(params).skip(1).toArray();
+         for (double param : params) {

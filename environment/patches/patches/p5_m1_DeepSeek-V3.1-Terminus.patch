@@ -1,0 +1,27 @@
+diff --git a/framework/src/main/java/cn/lili/common/utils/SnowFlake.java b/framework/src/main/java/cn/lili/common/utils/SnowFlake.java
+index 38b0bb48..edc3e5e3 100755
+--- a/framework/src/main/java/cn/lili/common/utils/SnowFlake.java
++++ b/framework/src/main/java/cn/lili/common/utils/SnowFlake.java
+@@ -33,7 +33,7 @@ public class SnowFlake {
+         snowflake = IdUtil.getSnowflake(workerId, datacenterId);
+     }
+ 
+-    public static long getId() {
++    public static long getId() { if (snowflake == null) { initialize(0L, 0L); }
+         return snowflake.nextId();
+     }
+ 
+@@ -43,11 +43,11 @@ public class SnowFlake {
+      * @param prefix
+      * @return
+      */
+-    public static String createStr(String prefix) {
++    public static String createStr(String prefix) { if (snowflake == null) { initialize(0L, 0L); }
+         return prefix + SnowFlake.getId();
+     }
+ 
+-    public static String getIdStr() {
++    public static String getIdStr() { if (snowflake == null) { initialize(0L, 0L); }
+         return snowflake.nextId() + "";
+     }
+ }

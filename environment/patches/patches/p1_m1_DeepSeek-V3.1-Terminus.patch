@@ -1,0 +1,14 @@
+diff --git a/framework/src/main/java/cn/lili/common/utils/DateUtil.java b/framework/src/main/java/cn/lili/common/utils/DateUtil.java
+index a71f57a1..62bd8fe1 100755
+--- a/framework/src/main/java/cn/lili/common/utils/DateUtil.java
++++ b/framework/src/main/java/cn/lili/common/utils/DateUtil.java
+@@ -59,7 +59,8 @@ public class DateUtil {
+      * @return 根据传入的时间获取开始时间
+      */
+     public static Date startOfTodDayTime(Date date) {
+-        Calendar calendar = Calendar.getInstance();
++        Calendar calendar = Calendar.getInstance();
++        calendar.setTime(date);
+         calendar.set(Calendar.HOUR_OF_DAY, 0);
+         calendar.set(Calendar.MINUTE, 0);
+         calendar.set(Calendar.SECOND, 0);

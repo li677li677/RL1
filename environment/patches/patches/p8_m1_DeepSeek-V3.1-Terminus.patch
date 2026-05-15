@@ -1,0 +1,34 @@
+diff --git a/framework/src/main/java/cn/lili/common/utils/BeanUtil.java b/framework/src/main/java/cn/lili/common/utils/BeanUtil.java
+index dba68777..53c33326 100755
+--- a/framework/src/main/java/cn/lili/common/utils/BeanUtil.java
++++ b/framework/src/main/java/cn/lili/common/utils/BeanUtil.java
+@@ -29,9 +29,9 @@ public class BeanUtil {
+      * @param o 获取字段的对象
+      * @return 返回各个字段
+      */
+-    public static String[] getFiledName(Object o) {
++    public static String[] getFieldName(Object o) {
+         Field[] fields = o.getClass().getDeclaredFields();
+-        Field[] superFields = o.getClass().getSuperclass().getDeclaredFields();
++        Field[] superFields = o.getClass().getSuperclass() != null ? o.getClass().getSuperclass().getDeclaredFields() : new Field[0];
+         String[] fieldNames = new String[fields.length + superFields.length];
+         int index = 0;
+         for (int i = 0; i < fields.length; i++) {
+@@ -79,7 +79,7 @@ public class BeanUtil {
+         //准备接受的字符串
+         StringBuilder stringBuffer = new StringBuilder();
+         //获取对象字段
+-        String[] fieldNames = BeanUtil.getFiledName(object);
++        String[] fieldNames = BeanUtil.getFieldName(object);
+         //遍历所有属性
+         for (int j = 0; j < fieldNames.length; j++) {
+             //不是第一个并且不是最后一个，拼接&
+@@ -110,7 +110,7 @@ public class BeanUtil {
+         String[] params = str.split("&");
+ 
+         //获取对象字段
+-        String[] fieldNames = BeanUtil.getFiledName(t);
++        String[] fieldNames = BeanUtil.getFieldName(t);
+ 
+         try {
+             //循环每个参数
